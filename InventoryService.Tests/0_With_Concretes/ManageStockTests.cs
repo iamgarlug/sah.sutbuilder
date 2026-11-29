@@ -12,16 +12,23 @@ namespace Sah.SutBuilder.InventoryService.Tests._0_With_Concretes
     ///      tests need to be fixed.
     ///   2) The instantiation of each service can be complicated. The ones I've created are very
     ///      simple, but imagine if they required parameters and had dependencies themselves.
-
-    /// A logic next step is to create class scoped versions of the dependency services, but this
+    ///
+    /// A logical next step is to create class scoped versions of the dependency services, but this
     /// tends to create an even more problematic situation. Tests tend to differ slightly from
-    /// each other requiring subtly different parameters (e.g. the Sales Service takes different
-    /// dates). If we created helpers to create those class scoped services we'd need to add
-    /// branching logic to set them up (e.g. CreateSalesService(DateTime start, DateTime end).
-    /// Any programmatic logic (if-then) must be tested. Wow we're having to test our tests!
+    /// each other requiring subtly different parameters (e.g. the Prediction Service takes
+    /// different dates). If we created helpers to create those class scoped services we'd need to
+    /// add branching logic to set them up (e.g. PredictSalesAsync(Guid productId, DateTime start,
+    /// DateTime end). Any programmatic logic (if-then) must be tested. Now we're having to test
+    /// our tests!
     /// </remarks>
     public class ManageStockTests
     {
+        /// <summary>
+        /// Testing the constructor is simple only because the services' constructors have no
+        /// parameters, and have no service dependencies.
+        /// 
+        /// Other constructor tests omitted for brevity.
+        /// </summary>
         [Test]
         public async Task Constructor_WhenMarketingServiceIsNull_ThrowsCorrectException()
         {
@@ -39,40 +46,10 @@ namespace Sah.SutBuilder.InventoryService.Tests._0_With_Concretes
             await Assert.That(actual!.Message).IsEqualTo(expected.Message);
         }
 
-        [Test]
-        public async Task Constructor_WhenPredictionServiceIsNull_ThrowsCorrectException()
-        {
-            // Arrange
-            var expected = new ArgumentNullException("predictionService");
-
-            // Act & Assert
-            var actual = await Assert.That(() => new ManageStock(
-                    new MarketingService(),
-                    null!,
-                    new WarehouseService()))
-                .Throws<ArgumentNullException>();
-
-            // Assert
-            await Assert.That(actual!.Message).IsEqualTo(expected.Message);
-        }
-
-        [Test]
-        public async Task Constructor_WhenWarehouseServiceIsNull_ThrowsCorrectException()
-        {
-            // Arrange
-            var expected = new ArgumentNullException("warehouseService");
-
-            // Act & Assert
-            var actual = await Assert.That(() => new ManageStock(
-                    new MarketingService(),
-                    new PredictionService(),
-                    null!))
-                .Throws<ArgumentNullException>();
-
-            // Assert
-            await Assert.That(actual!.Message).IsEqualTo(expected.Message);
-        }
-
+        /// <summary>
+        /// Attempting to test ReorderAsync. This is also impossible because the services are not
+        /// implemented (which was done on purpose to prove the point).
+        /// </summary>
         [Test]
         public async Task Actual_Testing_Is_Blocked()
         {

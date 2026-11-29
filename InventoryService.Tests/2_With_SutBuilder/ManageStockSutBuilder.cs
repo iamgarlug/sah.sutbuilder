@@ -16,9 +16,9 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
     /// </remarks>
     public class ManageStockSutBuilder
     {
-        // This is the start of the test context. I have not yet investigated ways to easily
-        // incorporate fixtures like AutoFixture. I've found AutoFixtures are more heavy-handed than
-        // SutBuilders and tend to be more appropriate for functional/system level tests.
+        // This is the start of the test context. For this SutBuilder only the product id is here,
+        // but there could be other variables or complex objects included.
+
         public Guid ProductId { get; set; }
 
         // This is the start of the mocked dependency services. Each service is paired with two

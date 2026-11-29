@@ -32,7 +32,7 @@ namespace Sah.SutBuilder.InventoryService
         private readonly IWarehouseService WarehouseService;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Order"/> class.
+        /// Initializes a new instance of the <see cref="ManageStock"/> class.
         /// </summary>
         /// <param name="marketingService">The marketing service.</param>
         /// <param name="predictionService">The prediction service.</param>

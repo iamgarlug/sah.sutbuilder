@@ -2,6 +2,8 @@
 {
     /// <summary>
     /// The current stock for a specificed product.
+    /// 
+    /// DataAnnotation attributes omitted for brevity.
     /// </summary>
     public class StockDto
     {

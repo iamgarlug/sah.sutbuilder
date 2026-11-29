@@ -9,7 +9,7 @@
         public Task<SocialMediaRankings> GetSocialMediaRankingsAsync(Guid productId)
         {
             // This method is intentionally unfinished since the focus of this repo is the test
-            // structure.
+            // structure, and to also show how testing concrete dependencies can be impossible.
             throw new NotImplementedException();
         }
     }

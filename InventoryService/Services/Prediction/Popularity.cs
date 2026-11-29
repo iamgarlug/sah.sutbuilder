@@ -3,6 +3,8 @@
     /// <summary>
     /// The predicted popularity of a product during a sale. I.e. the number of units expected to
     /// be sold.
+    /// 
+    /// DataAnnotation attributes omitted for brevity.
     /// </summary>
     public class Popularity
     {

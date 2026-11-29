@@ -11,18 +11,18 @@ namespace Sah.SutBuilder.InventoryService.Tests._1_With_Mocks
     /// Okay, obviously the previous example of all concrete instantiations was a bit old school.
     /// Which you'll likely run into with aging systems anyway. So let's look at the next logical
     /// step, mocks.
-
+    ///
     /// We're instantiating the mocked services in every test to avoid the branching logic test
     /// helpers create. E.g. CreateMockedSalesService(DateTime start, DateTime end). You can
     /// especially see this in the ReorderAsync test which sets up each of the multiple objects
     /// retrieved from the dependency services. We'll deal with this in the next stage.
-
+    ///
     /// The mocks also allow us to avoid sub-services and constructor parameters therefore
-    /// drastically decreasing the size of the namespace brought in by the "using" statements.
+    /// reducing the dependency graph. I.e. additional "using" statements for sub-dependencies.
     /// Doing this allows us to set up a smaller test context focusing towards the tested unit.
     /// This helps to avoid confusion, makes tests more easily understood, and reduces the size
     /// of changes when adding, removing, or changing services.
-
+    ///
     /// Lastly, the nature of mocks allow us to create strange situations the concrete service
     /// may not actually support. E.g. Throwing unhandled exceptions which helps the currently
     /// tested SUT to be a bit more future proofed.
@@ -33,6 +33,8 @@ namespace Sah.SutBuilder.InventoryService.Tests._1_With_Mocks
         /// Testing the constructor is pretty straight forward but note the test is forced to create
         /// mocks of each of the dependency services. See how this overlaps with the same calls in
         /// the ReorderAsync test?
+        /// 
+        /// Other constructor tests omitted for brevity.
         /// </summary>
         [Test]
         public async Task Constructor_WhenMarketingServiceIsNull_ThrowsCorrectException()
