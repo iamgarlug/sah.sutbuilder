@@ -17,9 +17,9 @@ namespace Sah.SutBuilder.InventoryService.Tests._0_With_Concretes
     /// tends to create an even more problematic situation. Tests tend to differ slightly from
     /// each other requiring subtly different parameters (e.g. the Prediction Service takes
     /// different dates). If we created helpers to create those class scoped services we'd need to
-    /// add branching logic to set them up (e.g. PredictSalesAsync(Guid productId, DateTime start,
-    /// DateTime end). Any programmatic logic (if-then) must be tested. Now we're having to test
-    /// our tests!
+    /// add branching logic to set them up (e.g. CreatePredictionServiceHelper(Guid productId,
+    /// DateTime start, DateTime end). Any programmatic logic (if-then) must be tested. Now we're
+    /// having to test our tests!
     /// </remarks>
     public class ManageStockTests
     {

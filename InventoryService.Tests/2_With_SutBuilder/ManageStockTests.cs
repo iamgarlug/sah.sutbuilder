@@ -42,6 +42,11 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
         /// Here's an example of using the SutBuilder without calling the Build method. The primary
         /// purpose for this is to be able to test constructors or static properties/methods.
         /// 
+        /// Note how the previous stages versions for this test passed null directly to the
+        /// constructor. With this test that null is being set into the builder. Calling the
+        /// constructor from the test duplicates the builder's Build method. I am intentionally
+        /// breaking the "no code duplication" rule here because it makes the test easier to read.
+        /// 
         /// Other constructor tests omitted for brevity.
         /// </summary>
         [Test]
@@ -53,14 +58,20 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
             builder.MockMarketingService = null;
             var expected = new ArgumentNullException("marketingService");
 
-            // Note there is no call to builder.Build() as the SUT constructor is the tested method.
-
             // Act & Assert
             var actual = await Assert.That(() => new ManageStock(
-                null!,
-                builder.MockPredictionService!.Object,
-                builder.MockWarehouseService!.Object))
+                builder.MockMarketingService?.Object!,
+                builder.MockPredictionService?.Object!,
+                builder.MockWarehouseService?.Object!))
                 .Throws<ArgumentNullException>();
+
+            // Technically the above duplicates the builder's Build method and we could assert said
+            // Build method.
+            // 1) Asserting the builder's Build method is testing the test.
+            // 2) I'm okay with breaking the "no code duplication" rule because an easier to read
+            //    test has more value to me than the relatively minor effort of fixing breaking
+            //    changes.
+            //var actual = await Assert.That(() => builder.Build()).Throws<ArgumentNullException>();
 
             // Assert
             await Assert.That(actual!.Message).IsEqualTo(expected.Message);

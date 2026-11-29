@@ -19,6 +19,9 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
         // This is the start of the test context. For this SutBuilder only the product id is here,
         // but there could be other variables or complex objects included.
 
+        /// <summary>
+        /// The id of a test product.
+        /// </summary>
         public Guid ProductId { get; set; }
 
         // This is the start of the mocked dependency services. Each service is paired with two
@@ -27,7 +30,17 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
         // made into generics. The issue becomes how to access the mocks from the tests in order to
         // override default settings.
 
+        #region MockMarketingService
+
+        /// <summary>
+        /// The mocked <see cref="IMarketingService"/>.
+        /// </summary>
         public Mock<IMarketingService>? MockMarketingService { get; set; }
+
+        /// <summary>
+        /// Sets up the default mocked <see cref="IMarketingService"/>.
+        /// </summary>
+        /// <returns>The instance of this <see cref="ManageStockSutBuilder"/>.</returns>
         public ManageStockSutBuilder WithDefaultMockMarketingService()
         {
             var mock = new Mock<IMarketingService>();
@@ -47,13 +60,31 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
 
             return WithMockMarketingService(mock);
         }
+
+        /// <summary>
+        /// Sets up the mocked <see cref="IMarketingService"/>.
+        /// </summary>
+        /// <param name="mock">The mocked <see cref="IMarketingService"/>.</param>
+        /// <returns>The instance of this <see cref="ManageStockSutBuilder"/>.</returns>
         public ManageStockSutBuilder WithMockMarketingService(Mock<IMarketingService> mock)
         {
             MockMarketingService = mock;
             return this;
         }
 
+        #endregion
+
+        #region MockPredictionService
+
+        /// <summary>
+        /// The mocked <see cref="IPredictionService"/>.
+        /// </summary>
         public Mock<IPredictionService>? MockPredictionService { get; set; }
+
+        /// <summary>
+        /// Sets up the default mocked <see cref="IPredictionService"/>.
+        /// </summary>
+        /// <returns>The instance of this <see cref="ManageStockSutBuilder"/>.</returns>
         public ManageStockSutBuilder WithDefaultMockPredictionService()
         {
             var mock = new Mock<IPredictionService>();
@@ -71,13 +102,31 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
 
             return WithMockPredictionService(mock);
         }
+
+        /// <summary>
+        /// Sets up the mocked <see cref="IPredictionService"/>.
+        /// </summary>
+        /// <param name="mock">The mocked <see cref="IPredictionService"/>.</param>
+        /// <returns>The instance of this <see cref="ManageStockSutBuilder"/>.</returns>
         public ManageStockSutBuilder WithMockPredictionService(Mock<IPredictionService> mock)
         {
             MockPredictionService = mock;
             return this;
         }
 
+        #endregion
+
+        #region MockWarehouseService
+
+        /// <summary>
+        /// The mocked <see cref="IWarehouseService"/>.
+        /// </summary>
         public Mock<IWarehouseService>? MockWarehouseService { get; set; }
+
+        /// <summary>
+        /// Sets up the default mocked <see cref="IWarehouseService"/>.
+        /// </summary>
+        /// <returns>The instance of this <see cref="ManageStockSutBuilder"/>.</returns>
         public ManageStockSutBuilder WithDefaultMockWarehouseService()
         {
             var mock = new Mock<IWarehouseService>();
@@ -94,12 +143,25 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
 
             return WithMockWarehouseService(mock);
         }
+
+        /// <summary>
+        /// Sets up the mocked <see cref="IWarehouseService"/>.
+        /// </summary>
+        /// <param name="mock">The mocked <see cref="IWarehouseService"/>.</param>
+        /// <returns>The instance of this <see cref="ManageStockSutBuilder"/>.</returns>
         public ManageStockSutBuilder WithMockWarehouseService(Mock<IWarehouseService> mock)
         {
             MockWarehouseService = mock;
             return this;
         }
 
+        #endregion
+
+        /// <summary>
+        /// Sets up the context's default data. Normally this is called before setting up default
+        /// mocks.
+        /// </summary>
+        /// <returns>The instance of this <see cref="ManageStockSutBuilder"/>.</returns>
         public ManageStockSutBuilder WithDefaultData()
         {
             ProductId = Guid.NewGuid();
@@ -111,6 +173,14 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
             .WithDefaultMockPredictionService()
             .WithDefaultMockWarehouseService();
 
+        /// <summary>
+        /// Builds the SUT.
+        /// </summary>
+        /// <remarks>
+        /// Null references exceptions intentionally allowed forcing the tester to correctly set up
+        /// the context.
+        /// </remarks>
+        /// <returns>An instance of <see cref="ManageStock"/>.</returns>
         public ManageStock Build() => new ManageStock(
             MockMarketingService!.Object,
             MockPredictionService!.Object,

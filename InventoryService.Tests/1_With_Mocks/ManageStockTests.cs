@@ -13,9 +13,10 @@ namespace Sah.SutBuilder.InventoryService.Tests._1_With_Mocks
     /// step, mocks.
     ///
     /// We're instantiating the mocked services in every test to avoid the branching logic test
-    /// helpers create. E.g. CreateMockedSalesService(DateTime start, DateTime end). You can
-    /// especially see this in the ReorderAsync test which sets up each of the multiple objects
-    /// retrieved from the dependency services. We'll deal with this in the next stage.
+    /// helpers create. E.g. CreateMockedPredictionServiceHelper(Guid productId, DateTime start,
+    /// DateTime end). You can especially see this in the ReorderAsync test which sets up each of
+    /// the multiple objects retrieved from the dependency services. We'll deal with this in the
+    /// next stage.
     ///
     /// The mocks also allow us to avoid sub-services and constructor parameters therefore
     /// reducing the dependency graph. I.e. additional "using" statements for sub-dependencies.
