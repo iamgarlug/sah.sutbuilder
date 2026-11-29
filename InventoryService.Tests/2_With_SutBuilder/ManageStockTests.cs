@@ -65,8 +65,11 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
                 builder.MockWarehouseService?.Object!))
                 .Throws<ArgumentNullException>();
 
-            // Technically the above duplicates the builder's Build method and we could assert said
-            // Build method.
+            // Technically, the above duplicates the builder's Build method and we could assert said
+            // Build method. We could modify the Build method to allow the nullable objects, but one
+            // of the strengths of the SutBuilder is the Build method intentionally allows
+            // NullReferenceException exceptions to be thrown. This forces the tester to correctly
+            // set up the test context. Also:
             // 1) Asserting the builder's Build method is testing the test.
             // 2) I'm okay with breaking the "no code duplication" rule because an easier to read
             //    test has more value to me than the relatively minor effort of fixing breaking

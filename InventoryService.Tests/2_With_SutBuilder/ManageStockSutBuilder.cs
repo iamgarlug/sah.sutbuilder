@@ -133,7 +133,7 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
 
             // Put setups here.
             mock.Setup(x => x.GetCurrentStockAsync(ProductId))
-                .ReturnsAsync(new StockDto()
+             .ReturnsAsync(new StockDto()
                 {
                     Id = Guid.NewGuid(),
                     ProductId = ProductId,
@@ -158,9 +158,18 @@ namespace Sah.SutBuilder.InventoryService.Tests._2_With_SutBuilder
         #endregion
 
         /// <summary>
-        /// Sets up the context's default data. Normally this is called before setting up default
-        /// mocks.
+        /// Sets up the context's default data.
         /// </summary>
+        /// <remarks>
+        /// Normally this MUST be called before WithDefaultMocks. For example with this SutBuilder
+        /// the mocked services "Setup" calls reference ProductId. If WithDefaultMocks was called
+        /// before WithDefaultData Moq would associate the ProductId with Guid.Empty potentially
+        /// causing invalid test contexts that are not initially encountered but are so when
+        /// additional tests are later added.
+        /// 
+        /// An alternative is to do a lazy evaluation in the Setup call. I.e.
+        /// mock.Setup(x => x.SomeMethod(It.Is{Guid}(id => id == ProductId)))
+        /// </remarks>
         /// <returns>The instance of this <see cref="ManageStockSutBuilder"/>.</returns>
         public ManageStockSutBuilder WithDefaultData()
         {
